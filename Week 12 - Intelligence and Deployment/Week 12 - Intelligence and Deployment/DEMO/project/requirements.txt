@@ -1,6 +1,0 @@
-requests
-pandas
-bcrypt
-streamlit
-openai
-pytest
