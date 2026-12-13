@@ -23,7 +23,7 @@
 
 !.streamlit/
 !.streamlit/secrets.toml.example
-
+*.db
 # Never commit these
 .venv/
 __pycache__/
