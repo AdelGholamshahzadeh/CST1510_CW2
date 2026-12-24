@@ -5,7 +5,7 @@ db.py - Week 10: how the rest of the project connects to the database.
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path(__file__).parent.parent / "DATA" / "app.db"
+DB_PATH = Path(__file__).parent.parent / "DATA" / "red_wine.db"
 
 
 def connect_database(path=DB_PATH):
