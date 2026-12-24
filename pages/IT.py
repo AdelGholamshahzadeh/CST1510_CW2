@@ -83,12 +83,16 @@ if __name__ == "__main__":
 
 #-------
 
+if "bg_color" not in st.session_state:
+    st.session_state["bg_color"] = "place_holder"
+st.session_state.bg_color = st.color_picker("Pick a color below for the background")
+
 st.markdown(
     """
     <style>
     /* Force main page background */
     .stApp, [data-testid="stAppViewContainer"] {
-        background-color: #361138 !important;
+        background-color: bg_color !important;
     }
 
     /* Force top header bar to match or become transparent */
@@ -101,7 +105,7 @@ st.markdown(
         background-color: #0c4d82 !important;
     }
     </style>
-    """,
+    """.replace("bg_color", st.session_state.bg_color),
     unsafe_allow_html=True,
 )
 
@@ -139,27 +143,6 @@ conn.close()
 
 #-------
 
-st.markdown(
-    """
-    <style>
-    /* Force main page background */
-    .stApp, [data-testid="stAppViewContainer"] {
-        background-color: #361138 !important;
-    }
-
-    /* Force top header bar to match or become transparent */
-    [data-testid="stHeader"] {
-        background-color: rgba(0, 0, 0, 0) !important;
-    }
-
-    /* Force sidebar background */
-    [data-testid="stSidebar"] {
-        background-color: #0c4d82 !important;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
 
 st.set_page_config(page_title="Information Technology Dashboard", layout="wide")
 require_login()
@@ -232,28 +215,6 @@ right1.caption("The graph may take some time to load")
 #-----------
 
 
-st.markdown(
-    """
-    <style>
-    /* Force main page background */
-    .stApp, [data-testid="stAppViewContainer"] {
-        background-color: #361138 !important;
-    }
-
-    /* Force top header bar to match or become transparent */
-    [data-testid="stHeader"] {
-        background-color: rgba(0, 0, 0, 0) !important;
-    }
-
-    /* Force sidebar background */
-    [data-testid="stSidebar"] {
-        background-color: #0c4d82 !important;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
 
 st.set_page_config(page_title="Information Technology - Manage", layout="wide")
 require_login()
@@ -306,3 +267,17 @@ with delete_tab:
             st.error("No row has that id.")
 
 conn.close()
+
+def reset_widget():
+    st.session_state.user_input = ""
+
+if "user_input" not in st.session_state:
+    st.session_state.user_input = ""
+
+the_left, the_middle, the_right = st.columns(3)
+the_middle.divider()
+the_middle.text_area("Write Feedback!", placeholder="Write your feedback here...", key="user_input")
+the_middle.button("Submit Feedback", on_click=reset_widget)
+the_middle.write("   Give Feedback!")
+the_middle.feedback("stars")
+the_middle.pills("Rating!", ["Very Helpful!", "Okay", "Not Helpful."])

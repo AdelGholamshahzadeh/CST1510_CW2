@@ -8,13 +8,16 @@ from app_model.db import connect_database
 from app_model.records import get_all_records
 from app_model.session import require_login
 import plotly.express as px
+if "bg_color" not in st.session_state:
+    st.session_state["bg_color"] = "place_holder"
+st.session_state.bg_color = st.color_picker("Pick a color below for the background")
 
 st.markdown(
     """
     <style>
     /* Force main page background */
     .stApp, [data-testid="stAppViewContainer"] {
-        background-color: #361138 !important;
+        background-color: bg_color !important;
     }
 
     /* Force top header bar to match or become transparent */
@@ -27,7 +30,7 @@ st.markdown(
         background-color: #0c4d82 !important;
     }
     </style>
-    """,
+    """.replace("bg_color", st.session_state.bg_color),
     unsafe_allow_html=True,
 )
 
@@ -99,3 +102,19 @@ fig = px.scatter(
 right1.plotly_chart(fig, use_container_width = True)
 right1.caption("The graph may take some time to load")
 right1.write("The regression line is around -3.927 which is a moderate negative correlation between fixed acidity and pH. Since an increase in pH causes a decrease in acidity and an increase in basicity, showcasing a plausible graph")
+
+
+
+def reset_widget():
+    st.session_state.user_input = ""
+
+if "user_input" not in st.session_state:
+    st.session_state.user_input = ""
+
+the_left, the_middle, the_right = st.columns(3)
+the_middle.divider()
+the_middle.text_area("Write Feedback!", placeholder="Write your feedback here...", key="user_input")
+the_middle.button("Submit Feedback", on_click=reset_widget)
+the_middle.write("   Give Feedback!")
+the_middle.feedback("stars")
+the_middle.pills("Rating!", ["Very Helpful!", "Okay", "Not Helpful."])
