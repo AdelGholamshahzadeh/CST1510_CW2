@@ -3,5 +3,4 @@ pandas
 matplotlib
 bcrypt
 plotly
-sqlite3
 sys
