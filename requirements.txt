@@ -4,4 +4,5 @@ matplotlib
 bcrypt
 plotly
 statsmodels
-python-dotenv
+python-dotenvgit
+openai
