@@ -8,6 +8,7 @@ from app_model.db import connect_database
 from app_model.records import get_all_records
 from app_model.session import require_login
 import plotly.express as px
+
 if "bg_color" not in st.session_state:
     st.session_state["bg_color"] = "place_holder"
 st.session_state.bg_color = st.color_picker("Pick a color below for the background")
