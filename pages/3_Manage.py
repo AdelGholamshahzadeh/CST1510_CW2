@@ -8,18 +8,31 @@ import streamlit as st
 from app_model.db import connect_database
 from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record, RecordManager
 from app_model.session import require_login
-import gdown
 import os
-DB_PATH = "red_wine.db"  # Use the exact filename your code already expects
+import gdown
+
 
 @st.cache_resource
-def setup_database():
-    # Only download if the file isn't already on the machine (keeps your local copy safe!)
-    if not os.path.exists(DB_PATH):
-        gdown.download(st.secrets["db_url"], DB_PATH, quiet=True)
-    return DB_PATH
+def setup_databases():
+    os.makedirs("DATA", exist_ok=True)
+    
+    # Remove any empty/blank .db files created earlier (under 20 KB)
+    for f in os.listdir("DATA"):
+        filepath = os.path.join("DATA", f)
+        if f.endswith(".db") and os.path.getsize(filepath) <= 20000:
+            os.remove(filepath)
 
-setup_database()
+    # Check if real .db files are in DATA/
+    real_dbs = [f for f in os.listdir("DATA") if f.endswith(".db")]
+    if not real_dbs:
+        gdown.download_folder(
+            url=st.secrets["db_url"],
+            output="DATA",
+            quiet=True,
+            use_cookies=False
+        )
+
+setup_databases()
 
 
 
