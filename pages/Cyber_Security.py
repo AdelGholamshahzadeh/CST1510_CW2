@@ -20,26 +20,33 @@ import sys
 import streamlit as st
 
 import plotly.express as px
-
 import os
 import gdown
+import streamlit as st
 
+
+REQUIRED_DBS = [
+    "red_wine.db",
+    "cybersecurity_incidents.db",
+    "cybersecurity_incidents.db",
+]
 
 @st.cache_resource
 def setup_databases():
     os.makedirs("DATA", exist_ok=True)
     
-    # Remove any empty/blank .db files created earlier (under 20 KB)
-    for f in os.listdir("DATA"):
-        filepath = os.path.join("DATA", f)
-        if f.endswith(".db") and os.path.getsize(filepath) <= 20000:
-            os.remove(filepath)
+    needs_download = False
+    for db_name in REQUIRED_DBS:
+        filepath = os.path.join("DATA", db_name)
+        # If the file is missing OR is an empty 16KB shell, delete it and flag for download
+        if not os.path.exists(filepath) or os.path.getsize(filepath) <= 20000:
+            if os.path.exists(filepath):
+                os.remove(filepath)
+            needs_download = True
 
-    # Check if real .db files are in DATA/
-    real_dbs = [f for f in os.listdir("DATA") if f.endswith(".db")]
-    if not real_dbs:
+    if needs_download:
         gdown.download_folder(
-            url=st.secrets["db_url"],
+            url=st.secrets["db_folder_url"],
             output="DATA",
             quiet=True,
             use_cookies=False
