@@ -8,30 +8,31 @@ from app_model.db import connect_database
 from app_model.records import get_all_records
 from app_model.session import require_login
 import plotly.express as px
-import gdown
 import os
-DB_PATH = "red_wine.db"  # Use the exact filename your code already expects
+import gdown
+
 
 @st.cache_resource
-def setup_database():
-    # Only download if the file isn't already on the machine (keeps your local copy safe!)
-    if not os.path.exists(DB_PATH):
-        gdown.download(st.secrets["db_url"], DB_PATH, quiet=True)
-    return DB_PATH
+def setup_databases():
+    os.makedirs("DATA", exist_ok=True)
+    
+    # Remove any empty/blank .db files created earlier (under 20 KB)
+    for f in os.listdir("DATA"):
+        filepath = os.path.join("DATA", f)
+        if f.endswith(".db") and os.path.getsize(filepath) <= 20000:
+            os.remove(filepath)
 
-setup_database()
-import os
-import streamlit as st
+    # Check if real .db files are in DATA/
+    real_dbs = [f for f in os.listdir("DATA") if f.endswith(".db")]
+    if not real_dbs:
+        gdown.download_folder(
+            url=st.secrets["db_folder_url"],
+            output="DATA",
+            quiet=True,
+            use_cookies=False
+        )
 
-# Print all .db files currently on the Streamlit server so you can see their exact paths
-found_dbs = []
-for root, dirs, files in os.walk("."):
-    for f in files:
-        if f.endswith(".db"):
-            full_path = os.path.join(root, f)
-            found_dbs.append(f"{full_path} ({os.path.getsize(full_path)} bytes)")
-
-st.write("Found DBs on server:", found_dbs)
+setup_databases()
 
 if "bg_color" not in st.session_state:
     st.session_state["bg_color"] = "place_holder"
