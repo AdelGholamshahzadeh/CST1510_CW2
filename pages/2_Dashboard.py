@@ -20,6 +20,18 @@ def setup_database():
     return DB_PATH
 
 setup_database()
+import os
+import streamlit as st
+
+# Print all .db files currently on the Streamlit server so you can see their exact paths
+found_dbs = []
+for root, dirs, files in os.walk("."):
+    for f in files:
+        if f.endswith(".db"):
+            full_path = os.path.join(root, f)
+            found_dbs.append(f"{full_path} ({os.path.getsize(full_path)} bytes)")
+
+st.write("Found DBs on server:", found_dbs)
 
 if "bg_color" not in st.session_state:
     st.session_state["bg_color"] = "place_holder"
