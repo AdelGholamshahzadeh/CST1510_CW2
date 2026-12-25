@@ -6,6 +6,24 @@ from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
 import re
+import os
+import sqlite3
+import gdown
+import streamlit as st
+
+DB_PATH = "red_wine.db"  # Use the exact filename your code already expects
+
+@st.cache_resource
+def setup_database():
+    # Only download if the file isn't already on the machine (keeps your local copy safe!)
+    if not os.path.exists(DB_PATH):
+        gdown.download(st.secrets["db_url"], DB_PATH, quiet=True)
+    return DB_PATH
+
+setup_database()
+
+# Your existing code continues normally:
+conn = sqlite3.connect(DB_PATH)
 
 st.markdown(
     """
