@@ -11,9 +11,9 @@
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
 
-[Demo Video](https://link-to-video) 
+[Application Video](https://drive.google.com/file/d/1YAZeYhXP2xW3cXZ0WIA1vVm2xfzHvOK9/view?usp=sharing)
+<img width="1919" height="1060" alt="Screenshot 2026-12-25 145226" src="https://github.com/user-attachments/assets/d66f5d06-7750-41a8-9d6f-b0ab318d6c47" />
 
-![Screenshot 2026-12-24 180613.png](<README_files/Screenshot 2026-12-24 180613.png>)
 
 </div>
 
@@ -73,8 +73,8 @@ API_KEY = "your-key-here"
 4. Open the **Chat AI** page to ask questions about the data.
 5. Open Dashboard and look into charts and metrics
 
-![Screenshot 2026-12-24 182244.png](<README_files/Screenshot 2026-12-24 182244.png>)
-![Screenshot 2026-12-24 182256.png](<README_files/Screenshot 2026-12-24 182256.png>)
+<img width="1919" height="1058" alt="Screenshot 2026-12-24 182256" src="https://github.com/user-attachments/assets/36d40941-e24c-476a-8e96-0aa7b7a85c60" />
+<img width="1919" height="1014" alt="Screenshot 2026-12-24 182244" src="https://github.com/user-attachments/assets/2d13fc23-f26c-45c0-ae8d-842fb292f380" />
 
 
 ## Project Structure
