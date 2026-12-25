@@ -47,7 +47,7 @@ def setup_databases():
 
     if needs_download:
         gdown.download_folder(
-            url=st.secrets["db_folder_url"],
+            url=st.secrets["db_url"],
             output="DATA",
             quiet=True,
             use_cookies=False
