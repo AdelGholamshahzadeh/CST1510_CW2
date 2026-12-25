@@ -67,7 +67,4 @@ def tidy_data(df):
     df = df.rename(columns=RENAME)
     df = df[KEEP]
     df = df.dropna(subset=MUST_HAVE)
-    df["quality_tier"] = df["quality"].apply(
-        lambda q: "High (7+)" if q >= 7 else ("Average (5-6)" if q >= 5 else "Low (<5)")
-    )
     return df
