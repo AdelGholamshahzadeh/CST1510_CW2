@@ -15,6 +15,7 @@ from app_model.db import connect_database
 from app_model.records import count_records, load_csv
 from app_model.schema import create_user_table
 from app_model.users import migrate_users_file
+from app_model.session import require_login
 from pathlib import Path
 import sys
 import streamlit as st
