@@ -99,7 +99,7 @@ c1, c2, c3, c4, c5 = st.columns(5)
 c1.metric("Rows", len(df))
 c2.metric(f"Average {value}", round(df[value].mean(), 2))
 c3.metric(f"Highest {value}", df[value].max())
-c4.metric(f"Highest Average {value}", df[value].mean().max())
+c4.metric(f"Highest Average {value}", df.groupby(category)[value].mean().max())
 c5.metric(f"Lowest {value}", df[value].min())
 
 # charts

@@ -12,7 +12,7 @@ import streamlit as st
 import pandas as pd
 from io import StringIO
 from app_model.db import connect_database
-from app_model.records import count_records, load_csv
+from app_model.records import RecordManager, count_records, load_csv
 from app_model.schema import create_user_table
 from app_model.users import migrate_users_file
 from app_model.session import require_login
@@ -136,19 +136,20 @@ require_login()
 
 st.title("Information Technology Data")
 conn = connect_database()
+manager = RecordManager(conn)
 
 try:
-    df = get_all_records(conn)
+    df = manager.get_all()
 except Exception:          # the records table does not exist yet
     st.info("The database has no data yet. Run `python load_data.py` in the terminal first.")
     st.stop()
 
 # search
 left, right = st.columns([1, 2])
-search_column = left.selectbox("Search in column", get_columns(conn))
+search_column = left.selectbox("Search in column", manager.columns())
 search_text = right.text_input("Contains")
 if search_text:
-    df = search_records(conn, search_column, search_text)
+    df = manager.search(search_column, search_text)
 
 # sort
 sort_column = st.selectbox("Sort by", df.columns)
@@ -172,7 +173,7 @@ require_login()
 st.title("Information Technology Dashboard")
 st.subheader("Change the sidebars on the left to create new graphs and charts")
 conn = connect_database()
-df = get_all_records(conn)
+df = manager.get_all()
 conn.close()
 
 if df.empty:
@@ -205,7 +206,7 @@ c1, c2, c3, c4, c5 = st.columns(5)
 c1.metric("Rows", len(df))
 c2.metric(f"Average {value}", round(df[value].mean(), 2))
 c3.metric(f"Highest {value}", df[value].max())
-c4.metric(f"Highest Average {value}", df[value].mean().max())
+c4.metric(f"Highest Average {value}", df.groupby(category)[value].mean().max())
 c5.metric(f"Lowest {value}", df[value].min())
 
 # charts
@@ -217,7 +218,7 @@ right.bar_chart(df.groupby(category)[value].mean())
 left1, right1 = st.columns(2)
 left1.subheader(f"Every row: {value}")
 left1.scatter_chart(df[value].reset_index(drop=True))
-right1.subheader(f"Regression line for Graph of {value} against estimated_loss_usd")
+right1.subheader("Satisfaction vs resolution time")
 
 
 fig = px.scatter(
@@ -244,12 +245,12 @@ require_login()
 st.title("Information Technology - Manage the data")
 conn = connect_database()
 
-df = get_all_records(conn)
+df = manager.get_all()
 if df.empty:
     st.info("The database is empty. Run `python load_data.py` in the terminal first.")
     st.stop()
 
-columns = get_columns(conn)
+columns = manager.columns()
 is_number = {c: pd.api.types.is_numeric_dtype(df[c]) for c in columns}
 
 add_tab, edit_tab, delete_tab = st.tabs(["Add a row", "Edit a value", "Delete a row"])
@@ -263,7 +264,7 @@ with add_tab:
             else:
                 values[column] = st.text_input(column)
         if st.form_submit_button("Add row"):
-            add_record(conn, values)
+            manager.add(values)
             st.success("Row added.")
 
 with edit_tab:
@@ -274,7 +275,7 @@ with edit_tab:
     else:
         new_value = st.text_input("New value", key="edit_text")
     if st.button("Save change"):
-        if update_record(conn, int(row_id), column, new_value):
+        if manager.update(int(row_id), column, new_value):
             st.success("Updated.")
         else:
             st.error("No row has that id.")
@@ -283,7 +284,7 @@ with delete_tab:
     delete_id = st.number_input("row_id of the row to delete", min_value=1, step=1, key="delete_id")
     sure = st.checkbox("Yes, delete it for good")
     if st.button("Delete row", disabled=not sure):
-        if delete_record(conn, int(delete_id)):
+        if manager.delete(int(delete_id)):
             st.success("Deleted.")
         else:
             st.error("No row has that id.")
