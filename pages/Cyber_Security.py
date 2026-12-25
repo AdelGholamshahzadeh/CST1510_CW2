@@ -166,7 +166,10 @@ conn.close()
 
 st.set_page_config(page_title="Cyber Security Dashboard", layout="wide")
 require_login()
-
+conn = connect_database()
+manager = RecordManager(conn)
+df = manager.get_all()
+conn.close()
 st.title("Cyber Security Dashboard")
 st.subheader("Change the sidebars on the left to create new graphs and charts")
 conn = connect_database()
@@ -241,7 +244,9 @@ require_login()
 
 st.title("Cyber Security - Manage the data")
 conn = connect_database()
-
+manager = RecordManager(conn)
+df = manager.get_all()
+conn.close()
 df = manager.get_all()
 if df.empty:
     st.info("The database is empty. Run `python load_data.py` in the terminal first.")

@@ -173,6 +173,7 @@ require_login()
 st.title("Information Technology Dashboard")
 st.subheader("Change the sidebars on the left to create new graphs and charts")
 conn = connect_database()
+manager = RecordManager(conn)
 df = manager.get_all()
 conn.close()
 
@@ -244,6 +245,9 @@ require_login()
 
 st.title("Information Technology - Manage the data")
 conn = connect_database()
+manager = RecordManager(conn)
+df = manager.get_all()
+conn.close()
 
 df = manager.get_all()
 if df.empty:
