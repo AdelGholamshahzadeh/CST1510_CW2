@@ -16,21 +16,22 @@ from app_model.schema import create_user_table
 from app_model.users import migrate_users_file
 from pathlib import Path
 import sys
-from app_model.db import connect_database
-from app_model.records import count_records, get_all_records, get_columns, search_records
-from app_model.session import require_login
 import streamlit as st
-from app_model.db import connect_database
-from app_model.records import get_all_records
-from app_model.session import require_login
+
 import plotly.express as px
 
-import pandas as pd
-import streamlit as st
+import gdown
+import os
+DB_PATH = "red_wine.db"  # Use the exact filename your code already expects
 
-from app_model.db import connect_database
-from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record
-from app_model.session import require_login
+@st.cache_resource
+def setup_database():
+    # Only download if the file isn't already on the machine (keeps your local copy safe!)
+    if not os.path.exists(DB_PATH):
+        gdown.download(st.secrets["db_url"], DB_PATH, quiet=True)
+    return DB_PATH
+
+setup_database()
 
 
 

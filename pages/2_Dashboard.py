@@ -8,6 +8,18 @@ from app_model.db import connect_database
 from app_model.records import get_all_records
 from app_model.session import require_login
 import plotly.express as px
+import gdown
+import os
+DB_PATH = "red_wine.db"  # Use the exact filename your code already expects
+
+@st.cache_resource
+def setup_database():
+    # Only download if the file isn't already on the machine (keeps your local copy safe!)
+    if not os.path.exists(DB_PATH):
+        gdown.download(st.secrets["db_url"], DB_PATH, quiet=True)
+    return DB_PATH
+
+setup_database()
 
 if "bg_color" not in st.session_state:
     st.session_state["bg_color"] = "place_holder"

@@ -8,6 +8,18 @@ import streamlit as st
 from app_model.db import connect_database
 from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record, RecordManager
 from app_model.session import require_login
+import gdown
+import os
+DB_PATH = "red_wine.db"  # Use the exact filename your code already expects
+
+@st.cache_resource
+def setup_database():
+    # Only download if the file isn't already on the machine (keeps your local copy safe!)
+    if not os.path.exists(DB_PATH):
+        gdown.download(st.secrets["db_url"], DB_PATH, quiet=True)
+    return DB_PATH
+
+setup_database()
 
 
 
