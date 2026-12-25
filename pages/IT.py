@@ -101,7 +101,7 @@ if __name__ == "__main__":
 
     moved = migrate_users_file(conn, DATA_FOLDER / "users.txt")
     print(f"Moved {moved} user(s) from users.txt into the users table.")
-    conn.close()
+
 
 #-------
 
@@ -130,13 +130,14 @@ st.markdown(
     """.replace("bg_color", st.session_state.bg_color),
     unsafe_allow_html=True,
 )
-
-st.set_page_config(page_title="Information Technology Data", layout="wide")
 require_login()
+st.set_page_config(page_title="Information Technology Data", layout="wide")
+
 
 st.title("Information Technology Data")
 conn = connect_database()
 manager = RecordManager(conn)
+df = manager.get_all()
 
 try:
     df = manager.get_all()
@@ -162,20 +163,17 @@ df = df[df["resolution_time_hr"].between(*chosen)]
 
 st.caption(f"Showing {len(df)} of {count_records(conn)} rows")
 st.dataframe(df, hide_index=True)
-conn.close()
+
 
 #-------
 
 
 st.set_page_config(page_title="Information Technology Dashboard", layout="wide")
-require_login()
+
 
 st.title("Information Technology Dashboard")
 st.subheader("Change the sidebars on the left to create new graphs and charts")
-conn = connect_database()
-manager = RecordManager(conn)
-df = manager.get_all()
-conn.close()
+
 
 if df.empty:
     st.info("The database is empty. Run `python load_data.py` in the terminal first.")
@@ -241,15 +239,12 @@ right1.caption("The graph may take some time to load")
 
 
 st.set_page_config(page_title="Information Technology - Manage", layout="wide")
-require_login()
+
 
 st.title("Information Technology - Manage the data")
-conn = connect_database()
-manager = RecordManager(conn)
-df = manager.get_all()
-conn.close()
 
-df = manager.get_all()
+
+
 if df.empty:
     st.info("The database is empty. Run `python load_data.py` in the terminal first.")
     st.stop()
@@ -293,7 +288,7 @@ with delete_tab:
         else:
             st.error("No row has that id.")
 
-conn.close()
+
 
 def reset_widget():
     st.session_state.user_input = ""
@@ -308,3 +303,4 @@ the_middle.button("Submit Feedback", on_click=reset_widget)
 the_middle.write("   Give Feedback!")
 the_middle.feedback("stars")
 the_middle.pills("Rating!", ["Very Helpful!", "Okay", "Not Helpful."])
+conn.close()

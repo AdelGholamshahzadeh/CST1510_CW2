@@ -5,7 +5,7 @@ pages/2_Dashboard.py - Week 11: numbers and charts about the data.
 import streamlit as st
 
 from app_model.db import connect_database
-from app_model.records import get_all_records
+from app_model.records import get_all_records, RecordManager
 from app_model.session import require_login
 import plotly.express as px
 import os
@@ -67,7 +67,7 @@ st.title("Dashboard")
 st.subheader("Reminder: Analyses will not match the graph when the variables are altered")
 conn = connect_database()
 df = get_all_records(conn)
-conn.close()
+
 
 if df.empty:
     st.info("The database is empty. Run `python load_data.py` in the terminal first.")
@@ -144,3 +144,4 @@ the_middle.button("Submit Feedback", on_click=reset_widget)
 the_middle.write("   Give Feedback!")
 the_middle.feedback("stars")
 the_middle.pills("Rating!", ["Very Helpful!", "Okay", "Not Helpful."])
+conn.close()
