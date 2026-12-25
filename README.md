@@ -119,6 +119,7 @@ To deploy on **Streamlit Community Cloud**:
 2. Create a new app at [share.streamlit.io](https://share.streamlit.io) and select `main.py`.
 3. Paste the contents of `secrets.toml` under *Settings → Secrets*.
 
+The Streamlit cloud link can be found within the Project Report
 
 ## Author
 
