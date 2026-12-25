@@ -26,7 +26,7 @@ def setup_databases():
     real_dbs = [f for f in os.listdir("DATA") if f.endswith(".db")]
     if not real_dbs:
         gdown.download_folder(
-            url=st.secrets["db_folder_url"],
+            url=st.secrets["db_url"],
             output="DATA",
             quiet=True,
             use_cookies=False
