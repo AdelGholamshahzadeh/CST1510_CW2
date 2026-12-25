@@ -20,9 +20,11 @@ import sys
 import streamlit as st
 
 import plotly.express as px
-import os
 import gdown
-import streamlit as st
+import os
+
+
+st.write("Files currently in DATA/:", os.listdir("DATA") if os.path.exists("DATA") else "No DATA folder")
 
 
 REQUIRED_DBS = [
